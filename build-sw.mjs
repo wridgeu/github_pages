@@ -27,7 +27,7 @@ const { count, size, warnings } = await generateSW({
 		"resources/sap/ui/core/boot/*.js",
 		"resources/sap/ui/{layout,unified}/library-preload-lazy.js",
 		`resources/sap/ui/core/cldr/${languages}.json`,
-		`resources/**/messagebundle_${languages}.properties`,
+		`resources/**/messagebundle{,_${languages}}.properties`,
 		`resources/**/themes/${themes}/library.css`,
 		`resources/sap/ui/core/themes/${themes}/fonts/*.woff2`,
 		"resources/sap/m/themes/base/illustrations/{metadata.json,sapIllus-Patterns.svg,sapIllus-*-PageNotFound.svg}",

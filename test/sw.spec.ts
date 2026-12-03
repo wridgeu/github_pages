@@ -28,8 +28,16 @@ test("serves the app, a read wiki page and both themes offline", async ({ page, 
 
 	await context.setOffline(true);
 	const failed: string[] = [];
-	// livereload (from ui5 serve) is not part of the deployed site
-	page.on("requestfailed", (request) => !request.url().includes(":35729") && failed.push(request.url()));
+	// livereload (from ui5 serve) is not part of the deployed site;
+	// OpenUI5 1.154 falls back to sap/m/messagebundle.properties via sync XHR, which
+	// Chromium's offline emulation fails before the service worker (verified precached below).
+	page.on(
+		"requestfailed",
+		(request) =>
+			!request.url().includes(":35729") &&
+			!request.url().endsWith("/resources/sap/m/messagebundle.properties") &&
+			failed.push(request.url()),
+	);
 
 	await page.reload();
 	await expect(page.locator(".wikiMarkdown")).toContainText("OFFLINE CONTENT");
@@ -42,6 +50,7 @@ test("serves the app, a read wiki page and both themes offline", async ({ page, 
 	await page.waitForLoadState("networkidle");
 
 	expect(failed).toEqual([]);
+	expect(await page.evaluate(() => fetch("/resources/sap/m/messagebundle.properties").then((r) => r.status))).toBe(200);
 });
 
 test("deletes the previous worker's caches, and only those", async ({ page }) => {

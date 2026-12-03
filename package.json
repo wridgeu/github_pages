@@ -33,7 +33,7 @@
     "marked-highlight": "^2.2.4"
   },
   "devDependencies": {
-    "@openui5/types": "~1.152.0",
+    "@openui5/types": "~1.154.0",
     "@playwright/test": "^1.65.2",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@types/node": "^26.6.11",

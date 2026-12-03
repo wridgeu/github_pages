@@ -7,6 +7,7 @@ export default defineConfig({
 	// one `ui5 serve` transpiles on the fly; parallel cold loads starve it and flake
 	fullyParallel: false,
 	workers: 1,
+	expect: { timeout: 15_000 },
 	forbidOnly: !!process.env.CI,
 	retries: process.env.CI ? 2 : 0,
 	reporter: "list",
