@@ -7,9 +7,7 @@ Repository for development purposes only. It is used for development and adding 
 
 ## Type checking
 
-Use Node.js 24 or later and install dependencies with `npm ci`. Run `npm run typecheck` to regenerate the UI5 control interfaces and check the application with TypeScript 7.1 (`tsc --noEmit`).
-
-`@ui5/ts-interface-generator` installs its own TypeScript 6 dependency for the compiler API. The project only needs `typescript` 7.1 as a direct dependency.
+With Node.js 24 or later, run `npm ci` to install dependencies. `npm run typecheck` regenerates the UI5 control interfaces and checks the application with `tsc --noEmit`.
 
 ## CI/CD
 
